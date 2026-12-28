@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos5qya",
+  "slug": "antimicrobial-activity-ngonorrhoeae",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "Labels pool 47 small MIC-type ChEMBL datasets (MIC, MIC50, MIC90, MBC) on several N. gonorrhoeae strains: active if the mean is <= 10 umol/L. One structure appears with both labels (3 rows).",
+  "licence_note": "The measurements and structures come from ChEMBL 36. Ersilia curated, pooled and binarised them.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "chembl_dose_response_0",
+      "status": "extracted",
+      "file": "data/chembl_dose_response_0.csv",
+      "n_rows": 438,
+      "n_positives": 185,
+      "label_type": "binarised",
+      "label_rule": "active (1) if the compound's mean MIC, MIC50, MIC90 or MBC is <= 10 umol/L and at least one measurement (= or <) proves it; otherwise 0, including 7 compounds with a text-only inactive result",
+      "cut_chosen_by": "ersilia",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://eosvc-public.s3.amazonaws.com/chembl-antimicrobial-models/output/07_datasets/ngonorrhoeae/DR_catchall.csv",
+      "source_key": "ngonorrhoeae, DR_catchall (columns smiles, bin)",
+      "dataset_url": "https://github.com/ersilia-os/chembl-antimicrobial-tasks/tree/87d23e342822dd192f08d5e2d2e149fcfb930cab",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "confidence": "high",
+      "evidence": "The medians and means of the CheMeleon features of these 438 molecules equal the values stored in the shipped checkpoint; refitting its LinearSVC head on them with these labels gives the shipped coefficients. Shipped files are byte-identical to the public pipeline output (output/09_models). Cut: chembl-antimicrobial-tasks config/category_cutoffs.csv, checked against the umol/L values of output/stage4/ngonorrhoeae/26_pools/DR/DR_catchall.csv.gz.",
+      "note": "The final model was fitted on all 438 rows; 5-fold cross-validation served only to measure performance, so there is no test set. Descriptors: CheMeleon (eos9o72). The pool is the catch-all of 47 datasets (one per assay and activity type, 44 assays), merged to one row per InChIKey. 5 rows repeat an earlier SMILES under another InChIKey; one of those structures has labels 1, 1 and 0. The output is a rank against 50,000 reference molecules, not a probability."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
